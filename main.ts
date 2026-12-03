@@ -19,6 +19,14 @@ if ([...ENTRY].length > MAX_CHARS) {
     `entry is ${[...ENTRY].length} characters, over the ${MAX_CHARS} limit`,
   );
 }
+// A clean single line for the judge: no stray whitespace at either end,
+// and it ends on terminal punctuation instead of trailing off mid-thought.
+if (ENTRY !== ENTRY.trim()) {
+  throw new Error("entry has leading or trailing whitespace");
+}
+if (!/[.!?]$/.test(ENTRY)) {
+  throw new Error("entry must end with terminal punctuation");
+}
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "out";
 mkdirSync(outDir, { recursive: true });
